@@ -1,11 +1,22 @@
 {
   "username": "YozDarkSide",
-  "syncedAt": "2026-12-06T13:38:09Z",
+  "syncedAt": "2026-12-06T13:44:53Z",
   "pinned": [
     "antislopskill",
     "StreamKeyTiktokScrapper"
   ],
   "repos": [
+    {
+      "name": "YozDarkSide.github.io",
+      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
+      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
+      "homepageUrl": "",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T13:44:42Z",
+      "topics": []
+    },
     {
       "name": "StreamKeyTiktokScrapper",
       "description": "CLI tool to fetch TikTok Live RTMP Server URL & Stream Key and auto-sync to OBS Studio (9:16 & 16:9).",
@@ -15,17 +26,6 @@
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-12-06T13:34:22Z",
-      "topics": []
-    },
-    {
-      "name": "YozDarkSide.github.io",
-      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
-      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
-      "homepageUrl": "",
-      "language": "CSS",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-06T11:20:52Z",
       "topics": []
     },
     {
@@ -51,7 +51,7 @@
       "description": "GitHub profile for Alwi Mubrom (YozDarkSide)",
       "url": "https://github.com/YozDarkSide/YozDarkSide",
       "homepageUrl": "",
-      "language": "Markdown",
+      "language": "",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-12-06T06:00:42Z",
