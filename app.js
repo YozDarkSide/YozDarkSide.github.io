@@ -1,4 +1,78 @@
 (() => {
+  document.documentElement.classList.add("js");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Scroll progress bar
+  const scrollBar = document.getElementById("scroll-bar");
+  const updateScrollMeter = () => {
+    if (!scrollBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    scrollBar.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener("scroll", updateScrollMeter, { passive: true });
+  updateScrollMeter();
+
+  // 2. Scroll reveal observer
+  const reveals = document.querySelectorAll(".reveal");
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const revObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => revObserver.observe(el));
+  }
+
+  // 3. Hero rotating specialty phrase
+  const rotatorEl = document.getElementById("role-rotator");
+  const roles = [
+    "developer utilities",
+    "web interfaces",
+    "automation systems",
+    "AI agent guardrails",
+  ];
+  let roleIdx = 0;
+  if (rotatorEl && !reducedMotion) {
+    setInterval(() => {
+      rotatorEl.classList.add("is-swapping");
+      setTimeout(() => {
+        roleIdx = (roleIdx + 1) % roles.length;
+        rotatorEl.textContent = roles[roleIdx];
+        rotatorEl.classList.remove("is-swapping");
+      }, 220);
+    }, 3200);
+  }
+
+  // 4. Portfolio project category filter
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const projectCards = document.querySelectorAll(".project-card");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-filter") || "all";
+      filterBtns.forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      projectCards.forEach((card) => {
+        const cats = (card.getAttribute("data-category") || "").split(/\s+/);
+        const show = target === "all" || cats.includes(target);
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  // 5. Capabilities switcher with smooth panel transition
   const focusData = {
     tools: {
       title: "Developer tools and command-line utilities",
@@ -26,31 +100,89 @@
     },
   };
 
-  const tabs = document.querySelectorAll("[data-tab]");
+  const tabBtns = document.querySelectorAll("[data-tab]");
+  const focusPanel = document.getElementById("focus-panel");
   const titleEl = document.getElementById("focus-title");
   const descEl = document.getElementById("focus-desc");
   const approachEl = document.getElementById("focus-approach");
   const checkEl = document.getElementById("focus-check");
 
-  tabs.forEach((btn) => {
+  tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-tab");
       const entry = focusData[key];
-      if (!entry) return;
+      if (!entry || !focusPanel) return;
 
-      tabs.forEach((item) => {
+      tabBtns.forEach((item) => {
         const active = item === btn;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-selected", active ? "true" : "false");
       });
 
-      titleEl.textContent = entry.title;
-      descEl.textContent = entry.desc;
-      approachEl.textContent = entry.approach;
-      checkEl.textContent = entry.check;
+      focusPanel.classList.add("is-swapping");
+      setTimeout(() => {
+        titleEl.textContent = entry.title;
+        descEl.textContent = entry.desc;
+        approachEl.textContent = entry.approach;
+        checkEl.textContent = entry.check;
+        focusPanel.classList.remove("is-swapping");
+      }, reducedMotion ? 0 : 120);
     });
   });
 
+  // 6. Graphite workflow stage switcher
+  const flowData = {
+    ui: {
+      inName: "interface.scope",
+      inCode: "goal:    personal portfolio layout\npalette: tokenized Cobalt paper and ink\nmotion:  transform and opacity only\nclutter: reject unrequested badges",
+      outName: "interface.result",
+      outCode: "sloplint: 0 fail, 0 reflex, 0 warn\ndesktop:  checked at 1280 x 800\nmobile:   checked without clipping\nmotion:   reduced-motion fallback ready",
+    },
+    prose: {
+      inName: "draft.text",
+      inCode: "voice:   direct human conversation\norigin:  written from zero, no boilerplate\nrhythm:  mix short and longer sentences\ntells:   ban contrast crutches and em-dashes",
+      outName: "audit_text.py",
+      outCode: "phrases:    0 AI templates detected\nburstiness: natural sentence variation\nsimilarity: minimal overlap (<10% target)\nstatus:     PASS",
+    },
+    code: {
+      inName: "change.scope",
+      inCode: "logic:   simplified early returns\nscope:   edit requested behavior only\nidioms:  modern Python and TypeScript\ncleanup: remove all __pycache__ and logs",
+      outName: "verification.gate",
+      outCode: "syntax:  py_compile and checks passed\nruntime: normal and edge inputs verified\ncaches:  clean_cache.py -> 0 items\nrepo:    ready for public push",
+    },
+  };
+
+  const flowBtns = document.querySelectorAll("[data-flow]");
+  const mappingView = document.getElementById("mapping-view");
+  const flowInName = document.getElementById("flow-in-name");
+  const flowInCode = document.getElementById("flow-in-code");
+  const flowOutName = document.getElementById("flow-out-name");
+  const flowOutCode = document.getElementById("flow-out-code");
+
+  flowBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-flow");
+      const entry = flowData[key];
+      if (!entry || !mappingView) return;
+
+      flowBtns.forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      mappingView.classList.add("is-swapping");
+      setTimeout(() => {
+        flowInName.textContent = entry.inName;
+        flowInCode.textContent = entry.inCode;
+        flowOutName.textContent = entry.outName;
+        flowOutCode.textContent = entry.outCode;
+        mappingView.classList.remove("is-swapping");
+      }, reducedMotion ? 0 : 120);
+    });
+  });
+
+  // 7. Copy git clone command button
   const copyBtn = document.getElementById("copy-cmd");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
@@ -67,6 +199,7 @@
     });
   }
 
+  // 8. Live Cobalt ASCII character field canvas
   const canvas = document.getElementById("ascii-field");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -83,7 +216,6 @@
   const glyphs = " .:-=+*#%@";
   const cellW = 10;
   const cellH = 18;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let pointer = { x: -999, y: -999 };
   let frame = 0;

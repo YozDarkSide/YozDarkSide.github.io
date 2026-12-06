@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · genre: modern-minimal · theme: cobalt (1/3, seed personal-software-builder-portfolio-21f2·fe428a46·2026-12-06·r0) · signature: live ASCII field + builder index */
-/* critique: switched from narrow single-column dark list to Cobalt ruled engineering layout with ASCII field hero, interactive focus tray, graphite workflow mapping, and repository ledger */
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: cobalt (1/3, seed personal-software-builder-portfolio-21f2·fe428a46·2026-12-06·r0) · signature: live ASCII field + interactive portfolio */
+/* critique: expanded into full developer portfolio with scroll progress meter, animated hero role rotator, filterable project cards, choreographed scroll reveals, and interactive graphite workflow stage switcher */
 
 :root {
   --color-paper: oklch(98.6% 0.005 250);
@@ -12,6 +12,7 @@
   --color-rule-2: oklch(83% 0.012 252);
   --color-graphite: oklch(21% 0.024 262);
   --color-graphite-2: oklch(26.5% 0.026 262);
+  --color-graphite-3: oklch(32% 0.026 262);
   --color-graphite-ink: oklch(93% 0.010 250);
   --color-graphite-muted: oklch(69% 0.022 256);
   --color-accent: oklch(52% 0.19 258);
@@ -24,7 +25,6 @@
   --color-key-edge: oklch(80% 0.016 254);
   --color-key-highlight: oklch(100% 0 0 / 0.9);
   --color-accent-highlight: oklch(100% 0 0 / 0.22);
-  --color-bar-bg: oklch(98.6% 0.005 250 / 0.88);
   --color-glyph-1: oklch(89% 0.025 254);
   --color-glyph-2: oklch(81% 0.045 255);
   --color-glyph-3: oklch(70% 0.085 256);
@@ -42,11 +42,14 @@
   --tracking-display: -0.028em;
 
   --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+  --shadow-card-hover: 0 10px 24px -10px oklch(21% 0.028 262 / 0.14);
   --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28), inset 0 1px 0 var(--color-key-highlight);
   --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.45), inset 0 1px 0 var(--color-accent-highlight);
   --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
 
-  --dur-micro: 140ms;
+  --dur-micro: 150ms;
+  --dur-panel: 260ms;
+  --dur-reveal: 520ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --measure-max: 1120px;
 }
@@ -57,6 +60,11 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-rule-2) var(--color-paper);
+}
+
 html,
 body {
   overflow-x: clip;
@@ -65,7 +73,6 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  scrollbar-color: var(--color-rule-2) var(--color-paper);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,6 +94,26 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.scroll-meter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-meter__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 80ms linear;
 }
 
 .container {
@@ -147,6 +174,7 @@ a:hover {
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
+  transition: color var(--dur-micro) var(--ease-out);
 }
 
 .nav a:hover {
@@ -202,6 +230,13 @@ a:hover {
   box-shadow: var(--shadow-key-accent);
 }
 
+.key--graphite {
+  background: var(--color-graphite-2);
+  border-color: var(--color-graphite-3);
+  color: var(--color-graphite-ink);
+  box-shadow: none;
+}
+
 .cut {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
@@ -219,7 +254,7 @@ a:hover {
 .hero {
   position: relative;
   border-bottom: var(--rule-hair) solid var(--color-rule);
-  padding: 72px 0 80px;
+  padding: 64px 0 72px;
   background-image: radial-gradient(var(--color-glyph-1) 1px, transparent 1px);
   background-size: 16px 16px;
 }
@@ -258,8 +293,20 @@ a:hover {
 .hero__lead {
   font-size: 1.125rem;
   color: var(--color-ink-2);
-  max-width: 46ch;
+  max-width: 48ch;
   margin-bottom: 24px;
+}
+
+.rotator {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 500;
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+.rotator.is-swapping {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 .hero__actions {
@@ -291,6 +338,12 @@ a:hover {
 
 .hero__stage {
   overflow: hidden;
+  transition: transform var(--dur-panel) var(--ease-out), box-shadow var(--dur-panel) var(--ease-out);
+}
+
+.hero__stage:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .stage__head {
@@ -384,7 +437,12 @@ a:hover {
   background: var(--color-paper-3);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-card);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.tray--graphite {
+  background: var(--color-graphite-2);
+  border-color: var(--color-graphite-3);
 }
 
 .tray__btn.is-active {
@@ -395,12 +453,84 @@ a:hover {
   transform: translateY(2px);
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--dur-panel) var(--ease-out), box-shadow var(--dur-panel) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-rule-2);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-card__kind {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.project-card__tag {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.project-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.project-card p {
+  color: var(--color-ink-2);
+  flex: 1;
+}
+
+.project-card__foot {
+  padding-top: 16px;
+  margin-top: 4px;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
 .detail-panel {
   padding: 28px;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
   gap: 32px;
   align-items: start;
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+.detail-panel.is-swapping {
+  opacity: 0.45;
+  transform: translateY(4px);
 }
 
 .detail-panel__main h3 {
@@ -427,7 +557,7 @@ a:hover {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--color-muted);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .detail-panel__meta dd {
@@ -455,11 +585,17 @@ a:hover {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 16px;
   align-items: center;
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+.mapping.is-swapping {
+  opacity: 0.45;
+  transform: translateY(4px);
 }
 
 .mapping__pane {
   background: var(--color-graphite-2);
-  border-color: var(--color-graphite-2);
+  border-color: var(--color-graphite-3);
   color: var(--color-graphite-ink);
   overflow: hidden;
 }
@@ -480,10 +616,7 @@ a:hover {
   font-size: 0.86rem;
   line-height: 1.65;
   overflow-x: auto;
-}
-
-.mapping__code .token {
-  color: var(--color-accent-2);
+  color: var(--color-graphite-ink);
 }
 
 .mapping__bridge {
@@ -493,7 +626,7 @@ a:hover {
 }
 
 .mapping__line {
-  width: 18px;
+  width: 20px;
   height: 1px;
   background: var(--color-accent-2);
 }
@@ -579,9 +712,21 @@ a:hover {
   font-size: 0.9375rem;
 }
 
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 860px) {
   .hero__grid,
   .band__head,
+  .project-grid,
   .detail-panel,
   .mapping {
     grid-template-columns: minmax(0, 1fr);
@@ -604,7 +749,20 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .key {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .key,
+  .hero__stage,
+  .project-card,
+  .rotator,
+  .detail-panel,
+  .mapping,
+  .scroll-meter__bar,
+  .js .reveal {
     transition: none;
+    transform: none;
+    opacity: 1;
   }
 }
