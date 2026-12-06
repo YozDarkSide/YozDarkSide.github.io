@@ -1,0 +1,61 @@
+{
+  "username": "YozDarkSide",
+  "syncedAt": "2026-12-06T13:38:09Z",
+  "pinned": [
+    "antislopskill",
+    "StreamKeyTiktokScrapper"
+  ],
+  "repos": [
+    {
+      "name": "StreamKeyTiktokScrapper",
+      "description": "CLI tool to fetch TikTok Live RTMP Server URL & Stream Key and auto-sync to OBS Studio (9:16 & 16:9).",
+      "url": "https://github.com/YozDarkSide/StreamKeyTiktokScrapper",
+      "homepageUrl": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T13:34:22Z",
+      "topics": []
+    },
+    {
+      "name": "YozDarkSide.github.io",
+      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
+      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
+      "homepageUrl": "",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T11:20:52Z",
+      "topics": []
+    },
+    {
+      "name": "antislopskill",
+      "description": "Anti-slop skill for AI agents: original UI design, live human text, and verified minimal code.",
+      "url": "https://github.com/YozDarkSide/antislopskill",
+      "homepageUrl": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T06:25:19Z",
+      "topics": [
+        "ai-agent",
+        "anti-slop",
+        "antigravity",
+        "chatgpt",
+        "claude-skills",
+        "codex"
+      ]
+    },
+    {
+      "name": "YozDarkSide",
+      "description": "GitHub profile for Alwi Mubrom (YozDarkSide)",
+      "url": "https://github.com/YozDarkSide/YozDarkSide",
+      "homepageUrl": "",
+      "language": "Markdown",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T06:00:42Z",
+      "topics": []
+    }
+  ]
+}

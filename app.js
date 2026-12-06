@@ -373,25 +373,166 @@
     });
   });
 
-  // 8. Portfolio filter
+  // 8. Portfolio filter + automatic GitHub & Pinned repository sync
+  const projectGrid = document.getElementById("project-grid");
   const filterBtns = document.querySelectorAll("[data-filter]");
-  const projectCards = document.querySelectorAll(".project-card");
+  let activeFilter = "all";
+
+  const applyProjectFilter = (target) => {
+    activeFilter = target || "all";
+    filterBtns.forEach((item) => {
+      const active = (item.getAttribute("data-filter") || "all") === activeFilter;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    if (!projectGrid) return;
+    projectGrid.querySelectorAll(".project-card").forEach((card) => {
+      const cats = (card.getAttribute("data-category") || "").split(/\s+/);
+      const show = activeFilter === "all" || cats.includes(activeFilter);
+      card.classList.toggle("is-hidden", !show);
+    });
+  };
+
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-filter") || "all";
-      filterBtns.forEach((item) => {
-        const active = item === btn;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", active ? "true" : "false");
-      });
-
-      projectCards.forEach((card) => {
-        const cats = (card.getAttribute("data-category") || "").split(/\s+/);
-        const show = target === "all" || cats.includes(target);
-        card.classList.toggle("is-hidden", !show);
-      });
+      applyProjectFilter(btn.getAttribute("data-filter") || "all");
     });
   });
+
+  const escapeHtml = (value) =>
+    String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const classifyRepo = (repo, isPinned) => {
+    const text = [
+      repo.name,
+      repo.description,
+      repo.language,
+      ...(Array.isArray(repo.topics) ? repo.topics : []),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    const cats = new Set();
+    if (isPinned) cats.add("pinned");
+
+    if (/(github\.io|website|web|html|css|portfolio|frontend|react|next|ui)/.test(text)) {
+      cats.add("web");
+    }
+    if (/(cli|tool|skill|scrap|obs|bot|script|python|powershell|workflow|plugin)/.test(text)) {
+      cats.add("tooling");
+    }
+    if (/(system|cdp|websocket|runtime|svg|guardrail|automation|server|rtmp|profile)/.test(text)) {
+      cats.add("systems");
+    }
+    if (!cats.has("web") && !cats.has("tooling") && !cats.has("systems")) {
+      cats.add("systems");
+    }
+    return Array.from(cats);
+  };
+
+  const renderSyncedRepos = (repos, pinnedList) => {
+    if (!projectGrid || !Array.isArray(repos) || repos.length === 0) return;
+
+    const pinnedOrder = new Map(
+      (Array.isArray(pinnedList) ? pinnedList : []).map((name, idx) => [name.toLowerCase(), idx])
+    );
+
+    const sorted = [...repos].sort((a, b) => {
+      const pa = pinnedOrder.has(a.name.toLowerCase()) ? pinnedOrder.get(a.name.toLowerCase()) : 999;
+      const pb = pinnedOrder.has(b.name.toLowerCase()) ? pinnedOrder.get(b.name.toLowerCase()) : 999;
+      if (pa !== pb) return pa - pb;
+      return String(b.pushedAt || "").localeCompare(String(a.pushedAt || ""));
+    });
+
+    projectGrid.innerHTML = sorted
+      .map((repo, idx) => {
+        const isPinned = pinnedOrder.has(repo.name.toLowerCase());
+        const cats = classifyRepo(repo, isPinned);
+        const delayClass = `reveal--d${(idx % 4) + 1}`;
+        const lang = repo.language || "Repository";
+        const badge = isPinned
+          ? "Pinned"
+          : repo.name.toLowerCase().endsWith(".github.io")
+            ? "Live site"
+            : "Public repo";
+        const subtitle = isPinned
+          ? `Pinned repository`
+          : repo.name.toLowerCase() === "yozdarkside"
+            ? "GitHub profile"
+            : "GitHub repository";
+        const footMeta = repo.stars > 0 ? `${lang} · ★ ${repo.stars}` : lang;
+        const desc = repo.description || "Public repository maintained under @YozDarkSide.";
+
+        return `<article class="panel project-card reveal ${delayClass} is-in" data-category="${escapeHtml(cats.join(" "))}">
+            <h3>${escapeHtml(repo.name)}</h3>
+            <div class="project-card__meta">
+              <span>${escapeHtml(subtitle)}</span>
+              <span class="project-card__badge">${escapeHtml(badge)}</span>
+            </div>
+            <p>${escapeHtml(desc)}</p>
+            <div class="project-card__foot">
+              <span class="mono">${escapeHtml(footMeta)}</span>
+              <a class="btn btn--ghost btn--sm" href="${escapeHtml(repo.url)}" target="_blank" rel="me noopener noreferrer">Open repository</a>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    applyProjectFilter(activeFilter);
+  };
+
+  const syncGitHubProjects = async () => {
+    if (!projectGrid) return;
+
+    const [snapshotResult, liveResult] = await Promise.allSettled([
+      fetch("./data/github-repos.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      fetch("https://api.github.com/users/YozDarkSide/repos?sort=pushed&per_page=100", {
+        headers: { Accept: "application/vnd.github+json" },
+      }).then((r) => (r.ok ? r.json() : null)),
+    ]);
+
+    const snapshot = snapshotResult.status === "fulfilled" ? snapshotResult.value : null;
+    const liveRepos = liveResult.status === "fulfilled" && Array.isArray(liveResult.value) ? liveResult.value : null;
+
+    const pinnedList = snapshot && Array.isArray(snapshot.pinned) ? snapshot.pinned : [];
+    const repoMap = new Map();
+
+    if (snapshot && Array.isArray(snapshot.repos)) {
+      snapshot.repos.forEach((repo) => {
+        if (repo && repo.name) repoMap.set(repo.name.toLowerCase(), repo);
+      });
+    }
+
+    if (liveRepos) {
+      liveRepos
+        .filter((repo) => repo && !repo.archived && !repo.fork)
+        .forEach((repo) => {
+          repoMap.set(repo.name.toLowerCase(), {
+            name: repo.name,
+            description: repo.description || "",
+            url: repo.html_url,
+            homepageUrl: repo.homepage || "",
+            language: repo.language || "",
+            stars: repo.stargazers_count || 0,
+            forks: repo.forks_count || 0,
+            pushedAt: repo.pushed_at || "",
+            topics: Array.isArray(repo.topics) ? repo.topics : [],
+          });
+        });
+    }
+
+    if (repoMap.size > 0) {
+      renderSyncedRepos(Array.from(repoMap.values()), pinnedList);
+    }
+  };
+
+  syncGitHubProjects();
 
   // 9. Copy command button (keeps git clone clean)
   const copyBtn = document.getElementById("copy-cmd");

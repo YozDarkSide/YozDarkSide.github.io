@@ -219,6 +219,7 @@ motion:   reduced-motion supported</code></pre>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter projects">
             <button class="btn btn--ghost btn--sm is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="btn btn--ghost btn--sm" type="button" role="tab" aria-selected="false" data-filter="pinned">Pinned</button>
             <button class="btn btn--ghost btn--sm" type="button" role="tab" aria-selected="false" data-filter="tooling">Tooling</button>
             <button class="btn btn--ghost btn--sm" type="button" role="tab" aria-selected="false" data-filter="web">Web</button>
             <button class="btn btn--ghost btn--sm" type="button" role="tab" aria-selected="false" data-filter="systems">Systems</button>
@@ -226,55 +227,55 @@ motion:   reduced-motion supported</code></pre>
         </div>
 
         <div class="project-grid" id="project-grid">
-          <article class="panel project-card reveal reveal--d1" data-category="tooling">
+          <article class="panel project-card reveal reveal--d1" data-category="tooling pinned">
             <h3>antislopskill</h3>
             <div class="project-card__meta">
               <span>Tooling and guardrails</span>
-              <span class="project-card__badge">Open source</span>
+              <span class="project-card__badge">Pinned</span>
             </div>
-            <p>Cross-agent skill and Antigravity plugin enforcing original UI design, audited human prose, and verified code with cache cleanup.</p>
+            <p>Anti-slop skill for AI agents: original UI design, live human text, and verified minimal code.</p>
             <div class="project-card__foot">
-              <span class="mono">Python, Markdown</span>
+              <span class="mono">Python</span>
               <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide/antislopskill" rel="me">Open repository</a>
             </div>
           </article>
 
-          <article class="panel project-card reveal reveal--d2" data-category="web">
-            <h3>yozdarkside.github.io</h3>
+          <article class="panel project-card reveal reveal--d2" data-category="tooling systems pinned">
+            <h3>StreamKeyTiktokScrapper</h3>
+            <div class="project-card__meta">
+              <span>Live stream automation</span>
+              <span class="project-card__badge">Pinned</span>
+            </div>
+            <p>CLI tool to fetch TikTok Live RTMP Server URL &amp; Stream Key and auto-sync to OBS Studio (9:16 &amp; 16:9).</p>
+            <div class="project-card__foot">
+              <span class="mono">Python</span>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide/StreamKeyTiktokScrapper" rel="me">Open repository</a>
+            </div>
+          </article>
+
+          <article class="panel project-card reveal reveal--d3" data-category="web">
+            <h3>YozDarkSide.github.io</h3>
             <div class="project-card__meta">
               <span>Web architecture</span>
               <span class="project-card__badge">Live site</span>
             </div>
-            <p>Personal engineering website built with semantic markup, CSS tokens, vector wave motion, JSON-LD schema, and zero external frameworks.</p>
+            <p>Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide).</p>
             <div class="project-card__foot">
-              <span class="mono">Semantic markup, styles</span>
+              <span class="mono">CSS, HTML, JS</span>
               <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide/YozDarkSide.github.io" rel="me">View source</a>
             </div>
           </article>
 
-          <article class="panel project-card reveal reveal--d3" data-category="systems">
-            <h3>Animated SVG banner suite</h3>
+          <article class="panel project-card reveal reveal--d4" data-category="systems">
+            <h3>YozDarkSide</h3>
             <div class="project-card__meta">
-              <span>Vector architecture</span>
-              <span class="project-card__badge">Motion design</span>
+              <span>GitHub profile</span>
+              <span class="project-card__badge">Profile repo</span>
             </div>
-            <p>Self-contained SMIL and CSS vector banners built for GitHub profiles and repositories without external trackers or heavy files.</p>
+            <p>GitHub profile repository and animated SVG showcase for Alwi Mubrom (YozDarkSide).</p>
             <div class="project-card__foot">
-              <span class="mono">Vector graphics, motion</span>
-              <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide/YozDarkSide" rel="me">Profile repo</a>
-            </div>
-          </article>
-
-          <article class="panel project-card reveal reveal--d4" data-category="systems tooling">
-            <h3>CLI and runtime tooling</h3>
-            <div class="project-card__meta">
-              <span>Automation and runtime</span>
-              <span class="project-card__badge">Utilities</span>
-            </div>
-            <p>Repository hygiene scripts, text analyzers, workflow helpers in Python and PowerShell, and runtime exploration across desktop and Android.</p>
-            <div class="project-card__foot">
-              <span class="mono">Python, shell scripts</span>
-              <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide?tab=repositories" rel="me">All repositories</a>
+              <span class="mono">Markdown, SVG</span>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/YozDarkSide/YozDarkSide" rel="me">Open repository</a>
             </div>
           </article>
         </div>
