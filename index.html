@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="gIdtqW8OIStGwYZuvuKJp2GERWiXbSSyJ_2J-RH1hJg" />
   <title>Alwi Mubrom (@YozDarkSide) | Software &amp; Systems Builder</title>
-  <meta name="description" content="Personal software portfolio of Alwi Mubrom (YozDarkSide). Practical developer tools, clean web interfaces, automation systems, and open source repositories on GitHub.">
+  <meta name="description" content="Personal portfolio of Alwi Mubrom (YozDarkSide). Building practical developer utilities, uncluttered interfaces, automation systems, and open source tools.">
   <meta name="author" content="Alwi Mubrom">
   <link rel="canonical" href="https://yozdarkside.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Alwi Mubrom (@YozDarkSide) | Software &amp; Systems Builder">
-  <meta property="og:description" content="Practical developer tools, clean web interfaces, automation systems, and open source repositories on GitHub.">
+  <meta property="og:description" content="Practical developer utilities, uncluttered web interfaces, automation systems, and open source repositories.">
   <meta property="og:url" content="https://yozdarkside.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -29,66 +32,204 @@
   </script>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <p class="eyebrow">ALWI MUBROM / @YOZDARKSIDE</p>
-      <h1>Software &amp; Systems Builder</h1>
-      <p class="lead">
-        I build practical developer utilities, clean web interfaces, and reliable automation systems.
-        Most software grows complicated faster than it needs to. I prefer tools that stay lean, run predictably, and solve real bottlenecks.
-      </p>
-    </header>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Alwi Mubrom</span>
+      </a>
+      <nav class="nav" aria-label="Section navigation">
+        <a href="#focus">Focus</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#repositories">Repositories</a>
+      </nav>
+      <a class="key key--sm" href="https://github.com/YozDarkSide" rel="me">GitHub</a>
+    </div>
+  </header>
 
-    <section class="block" aria-labelledby="focus-heading">
-      <h2 id="focus-heading">Focus Areas</h2>
-      <ul class="clean-list">
-        <li>
-          <strong>Developer Tools &amp; CLI Utilities</strong>
-          <span>Small, focused scripts and command-line utilities with minimal dependencies and fast execution.</span>
-        </li>
-        <li>
-          <strong>Web &amp; Product Interfaces</strong>
-          <span>Calm, uncluttered layouts designed from first principles around real user tasks.</span>
-        </li>
-        <li>
-          <strong>Automation &amp; Runtime Systems</strong>
-          <span>Background workflows, bots, and exploring how desktop and mobile runtimes operate underneath.</span>
-        </li>
-        <li>
-          <strong>AI Agent Guardrails</strong>
-          <span>Structured specifications and verification scripts that keep AI assistants predictable and honest.</span>
-        </li>
-      </ul>
-    </section>
+  <main id="top">
+    <section class="hero">
+      <canvas class="hero__field" id="ascii-field" aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>Software built to stay clear and useful.</h1>
+          <p class="hero__lead">
+            I am Alwi Mubrom, building practical utilities, calm interfaces, and reliable automation.
+          </p>
+          <div class="hero__actions">
+            <a class="key key--primary" href="#repositories">Explore repositories</a>
+            <a class="key" href="https://github.com/YozDarkSide" rel="me">Open GitHub profile</a>
+          </div>
+          <div class="cmd-chip">
+            <code>git clone https://github.com/YozDarkSide/antislopskill.git</code>
+            <button class="key key--sm" type="button" id="copy-cmd" data-copy="git clone https://github.com/YozDarkSide/antislopskill.git">Copy</button>
+          </div>
+        </div>
 
-    <section class="block" aria-labelledby="repos-heading">
-      <h2 id="repos-heading">GitHub Repositories</h2>
-      <div class="repo-list">
-        <a class="repo-item" href="https://github.com/YozDarkSide/antislopskill" rel="me">
-          <div class="repo-top">
-            <span class="repo-name">YozDarkSide / antislopskill</span>
-            <span class="repo-tag">Open Source · MIT</span>
+        <div class="cut hero__stage" aria-label="Builder profile overview">
+          <div class="stage__head">
+            <span class="stage__label">Builder index</span>
+            <span class="stage__handle">@YozDarkSide</span>
           </div>
-          <p>Cross-agent skill and plugin standard for original UI design, natural human prose, and verified minimal code with local Python audit tools.</p>
-        </a>
-        <a class="repo-item" href="https://github.com/YozDarkSide" rel="me">
-          <div class="repo-top">
-            <span class="repo-name">GitHub Profile (@YozDarkSide)</span>
-            <span class="repo-tag">All Repositories</span>
+          <div class="stage__body">
+            <div class="stage__row stage__row--wash">
+              <span class="stage__key">Identity</span>
+              <span class="stage__val">Alwi Mubrom</span>
+            </div>
+            <div class="stage__row">
+              <span class="stage__key">Primary focus</span>
+              <span class="stage__val">Tools, interfaces, automation</span>
+            </div>
+            <div class="stage__row">
+              <span class="stage__key">AI systems</span>
+              <span class="stage__val">Skills and audit guardrails</span>
+            </div>
+            <div class="stage__row">
+              <span class="stage__key">Languages</span>
+              <span class="stage__val">Python, TypeScript, HTML, CSS</span>
+            </div>
+            <div class="stage__row">
+              <span class="stage__key">Delivery standard</span>
+              <span class="stage__val">Tested, minimal, zero cache</span>
+            </div>
           </div>
-          <p>Browse all public repositories, profile documentation, and ongoing experiments by Alwi Mubrom.</p>
-        </a>
+        </div>
       </div>
     </section>
 
-    <footer class="foot">
-      <span>Alwi Mubrom (@YozDarkSide)</span>
-      <nav aria-label="External links">
-        <a href="https://github.com/YozDarkSide" rel="me">GitHub</a>
-        <a href="https://github.com/YozDarkSide?tab=repositories" rel="me">Repositories</a>
-        <a href="https://github.com/YozDarkSide/antislopskill" rel="me">antislopskill</a>
-      </nav>
-    </footer>
+    <section class="band" id="focus">
+      <div class="container">
+        <div class="band__head">
+          <h2>Four areas, one discipline</h2>
+          <p>Software earns its complexity only when it removes real friction for the person using it.</p>
+        </div>
+
+        <div class="tray" role="tablist" aria-label="Engineering focus areas">
+          <button class="key tray__btn is-active" type="button" role="tab" aria-selected="true" data-tab="tools">Tools and CLI</button>
+          <button class="key tray__btn" type="button" role="tab" aria-selected="false" data-tab="interfaces">Interfaces</button>
+          <button class="key tray__btn" type="button" role="tab" aria-selected="false" data-tab="systems">Automation</button>
+          <button class="key tray__btn" type="button" role="tab" aria-selected="false" data-tab="guardrails">AI guardrails</button>
+        </div>
+
+        <div class="cut detail-panel" id="focus-panel" role="tabpanel">
+          <div class="detail-panel__main">
+            <h3 id="focus-title">Developer tools and command-line utilities</h3>
+            <p id="focus-desc">
+              Small, single-purpose scripts and local utilities written with standard libraries so they run fast, stay readable, and avoid heavy dependency trees.
+            </p>
+          </div>
+          <dl class="detail-panel__meta">
+            <div>
+              <dt>Approach</dt>
+              <dd id="focus-approach">Flat control flow and early returns</dd>
+            </div>
+            <div>
+              <dt>Verification</dt>
+              <dd id="focus-check">Executed against real inputs before shipping</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--graphite" id="workflow">
+      <div class="container">
+        <div class="band__head band__head--graphite">
+          <h2>How a problem becomes shipped work</h2>
+          <p>Every tool follows a direct mapping from scope to verified output without extra layers.</p>
+        </div>
+
+        <div class="mapping">
+          <div class="cut mapping__pane">
+            <div class="mapping__bar">
+              <span>input.scope</span>
+              <span>Requirements</span>
+            </div>
+            <pre class="mapping__code"><code><span class="token">problem</span>: repetitive manual step
+<span class="token">design</span>:  only requested controls
+<span class="token">prose</span>:   natural human language
+<span class="token">code</span>:    modern syntax, flat logic
+<span class="token">cleanup</span>: zero temporary caches</code></pre>
+          </div>
+
+          <div class="mapping__bridge" aria-hidden="true">
+            <span class="mapping__line"></span>
+            <span class="mapping__node">Verified</span>
+            <span class="mapping__line"></span>
+          </div>
+
+          <div class="cut mapping__pane">
+            <div class="mapping__bar">
+              <span>ship.output</span>
+              <span>Result</span>
+            </div>
+            <pre class="mapping__code"><code><span class="token">layout</span>:  built from first principles
+<span class="token">audit</span>:   audit_text.py -&gt; PASS
+<span class="token">tests</span>:   real runtime assertions ok
+<span class="token">hygiene</span>: clean_cache.py -&gt; 0 items
+<span class="token">repo</span>:    ready for public use</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="repositories">
+      <div class="container">
+        <div class="band__head">
+          <h2>Public repositories</h2>
+          <p>Active repositories maintained under @YozDarkSide on GitHub.</p>
+        </div>
+
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Purpose</th>
+                <th>Stack</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ledger__highlight">
+                <td class="mono">antislopskill</td>
+                <td>Cross-agent skill and plugin enforcing original UI design, natural text auditing, and verified minimal code.</td>
+                <td class="mono">Python, Markdown</td>
+                <td><a href="https://github.com/YozDarkSide/antislopskill" rel="me">Open repository</a></td>
+              </tr>
+              <tr>
+                <td class="mono">YozDarkSide</td>
+                <td>GitHub profile documentation with custom animated visuals and engineering overview.</td>
+                <td class="mono">SVG, Markdown</td>
+                <td><a href="https://github.com/YozDarkSide/YozDarkSide" rel="me">Open repository</a></td>
+              </tr>
+              <tr>
+                <td class="mono">YozDarkSide.github.io</td>
+                <td>Personal portfolio and public index connecting search engines to active GitHub work.</td>
+                <td class="mono">Semantic markup, styles</td>
+                <td><a href="https://github.com/YozDarkSide/YozDarkSide.github.io" rel="me">Open repository</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="mast">
+    <div class="container mast__inner">
+      <div class="mast__id">
+        <span class="mast__name">Alwi Mubrom</span>
+        <span class="mast__sub">Software and systems builder at github.com/YozDarkSide</span>
+      </div>
+      <div class="mast__links">
+        <a href="https://github.com/YozDarkSide" rel="me">GitHub</a>
+        <a href="https://github.com/YozDarkSide?tab=repositories" rel="me">All repositories</a>
+        <a href="https://github.com/YozDarkSide/antislopskill" rel="me">antislopskill</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
