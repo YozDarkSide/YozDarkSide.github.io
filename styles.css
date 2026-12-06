@@ -33,9 +33,9 @@
   --tracking-display: -0.028em;
   --dur-micro: 150ms;
   --dur-panel: 260ms;
-  --dur-reveal: 540ms;
+  --dur-reveal: 680ms;
   --dur-ticker: 26s;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --measure-max: 1160px;
 }
 
@@ -48,6 +48,10 @@
 html {
   scroll-behavior: smooth;
   scrollbar-color: var(--color-rule-strong) var(--color-bg);
+}
+
+html.js {
+  scroll-behavior: auto;
 }
 
 html,
@@ -496,18 +500,37 @@ a:hover {
 }
 
 .section.is-targeted {
-  animation: targetPulse 950ms var(--ease-out);
+  animation: targetPulse 1100ms var(--ease-out);
+}
+
+.section.is-targeted .section__head h2 {
+  animation: headPulse 1100ms var(--ease-out);
 }
 
 @keyframes targetPulse {
   0% {
     border-bottom-color: var(--color-accent);
   }
-  45% {
+  40% {
     border-bottom-color: var(--color-accent-2);
   }
   100% {
     border-bottom-color: var(--color-rule);
+  }
+}
+
+@keyframes headPulse {
+  0% {
+    color: var(--color-accent);
+    transform: translateX(8px);
+  }
+  60% {
+    color: var(--color-accent-2);
+    transform: translateX(0);
+  }
+  100% {
+    color: var(--color-ink);
+    transform: translateX(0);
   }
 }
 
@@ -825,14 +848,14 @@ a:hover {
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(22px) scale(0.985);
+  transform: translateY(36px) scale(0.96);
   transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
 }
 
-.js .reveal--d1 { transition-delay: 40ms; }
-.js .reveal--d2 { transition-delay: 110ms; }
-.js .reveal--d3 { transition-delay: 180ms; }
-.js .reveal--d4 { transition-delay: 250ms; }
+.js .reveal--d1 { transition-delay: 50ms; }
+.js .reveal--d2 { transition-delay: 140ms; }
+.js .reveal--d3 { transition-delay: 230ms; }
+.js .reveal--d4 { transition-delay: 320ms; }
 
 .js .reveal.is-in {
   opacity: 1;
@@ -917,7 +940,8 @@ a:hover {
   .cursor,
   .ticker__track,
   .pipe-bridge__pulse,
-  .section.is-targeted {
+  .section.is-targeted,
+  .section.is-targeted .section__head h2 {
     animation: none;
   }
 

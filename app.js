@@ -118,13 +118,23 @@
 
   // 2. Smooth eased scroll for anchor links and Back-to-Top button
   let scrollAnimId = 0;
-  const easeInOutCubic = (t) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeInOutQuart = (t) =>
+    t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+  const cancelSmoothScroll = () => {
+    if (scrollAnimId) {
+      cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = 0;
+    }
+  };
+
+  window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+  window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
 
   const smoothScrollTo = (targetY, onDone) => {
-    if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+    cancelSmoothScroll();
     if (reducedMotion) {
-      window.scrollTo(0, targetY);
+      window.scrollTo({ top: targetY, behavior: "instant" });
       if (onDone) onDone();
       return;
     }
@@ -136,14 +146,14 @@
       return;
     }
 
-    const duration = Math.min(900, Math.max(480, Math.abs(distance) * 0.55));
+    const duration = Math.min(1100, Math.max(680, Math.abs(distance) * 0.65));
     const startTime = performance.now();
 
     const step = (now) => {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
-      const eased = easeInOutCubic(progress);
-      window.scrollTo(0, startY + distance * eased);
+      const eased = easeInOutQuart(progress);
+      window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
 
       if (progress < 1) {
         scrollAnimId = requestAnimationFrame(step);
@@ -163,10 +173,15 @@
       if (!target) return;
 
       e.preventDefault();
+      if (!reducedMotion && target.classList.contains("section")) {
+        target.querySelectorAll(".reveal").forEach((el) => el.classList.remove("is-in"));
+      }
+
       const topOffset = id === "#top" ? 0 : 68;
       const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - topOffset);
       smoothScrollTo(y, () => {
         if (target.classList.contains("section")) {
+          target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
           target.classList.remove("is-targeted");
           void target.offsetWidth;
           target.classList.add("is-targeted");
@@ -179,6 +194,8 @@
   const scrollBar = document.getElementById("scroll-bar");
   const backTopBtn = document.getElementById("back-top");
   const heroWaves = document.querySelector(".hero__waves");
+  const heroCopy = document.querySelector(".hero__copy");
+  const heroConsole = document.querySelector(".console");
   const navLinks = document.querySelectorAll('.nav a[href^="#"]');
   const trackedSections = Array.from(navLinks)
     .map((a) => document.querySelector(a.getAttribute("href")))
@@ -193,15 +210,21 @@
     }
 
     if (backTopBtn) {
-      backTopBtn.classList.toggle("is-visible", y > 320);
+      backTopBtn.classList.toggle("is-visible", y > 280);
     }
 
-    if (heroWaves && !reducedMotion && y < 700) {
-      heroWaves.style.transform = `translateY(${(y * 0.14).toFixed(1)}px)`;
+    if (!reducedMotion && y > 4 && y < 720) {
+      if (heroWaves) heroWaves.style.transform = `translateY(${(y * 0.16).toFixed(1)}px)`;
+      if (heroCopy) heroCopy.style.transform = `translateY(${(y * 0.06).toFixed(1)}px)`;
+      if (heroConsole) heroConsole.style.transform = `translateY(${(y * -0.05).toFixed(1)}px)`;
+    } else if (y <= 4) {
+      if (heroWaves) heroWaves.style.transform = "";
+      if (heroCopy) heroCopy.style.transform = "";
+      if (heroConsole) heroConsole.style.transform = "";
     }
 
     document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
         el.classList.add("is-in");
       }
     });
