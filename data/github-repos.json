@@ -1,21 +1,28 @@
 {
   "username": "YozDarkSide",
-  "syncedAt": "2026-12-06T13:44:53Z",
+  "syncedAt": "2026-12-06T21:39:10Z",
   "pinned": [
     "antislopskill",
     "StreamKeyTiktokScrapper"
   ],
   "repos": [
     {
-      "name": "YozDarkSide.github.io",
-      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
-      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
+      "name": "antislopskill",
+      "description": "Anti-slop skill for AI agents: original UI design, live human text, and verified minimal code.",
+      "url": "https://github.com/YozDarkSide/antislopskill",
       "homepageUrl": "",
-      "language": "CSS",
+      "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-06T13:44:42Z",
-      "topics": []
+      "pushedAt": "2026-12-06T14:07:27Z",
+      "topics": [
+        "ai-agent",
+        "anti-slop",
+        "antigravity",
+        "chatgpt",
+        "claude-skills",
+        "codex"
+      ]
     },
     {
       "name": "StreamKeyTiktokScrapper",
@@ -25,26 +32,19 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-06T13:34:22Z",
+      "pushedAt": "2026-12-06T14:07:25Z",
       "topics": []
     },
     {
-      "name": "antislopskill",
-      "description": "Anti-slop skill for AI agents: original UI design, live human text, and verified minimal code.",
-      "url": "https://github.com/YozDarkSide/antislopskill",
+      "name": "YozDarkSide.github.io",
+      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
+      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
       "homepageUrl": "",
-      "language": "Python",
+      "language": "JavaScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-06T06:25:19Z",
-      "topics": [
-        "ai-agent",
-        "anti-slop",
-        "antigravity",
-        "chatgpt",
-        "claude-skills",
-        "codex"
-      ]
+      "pushedAt": "2026-12-06T13:44:54Z",
+      "topics": []
     },
     {
       "name": "YozDarkSide",
