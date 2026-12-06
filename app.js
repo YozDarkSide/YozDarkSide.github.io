@@ -45,7 +45,6 @@
       const renderBg = () => {
         ctx.clearRect(0, 0, w, h);
 
-        // Subtle fixed grid lines
         ctx.strokeStyle = colGrid;
         ctx.lineWidth = 1;
         const step = 96;
@@ -60,7 +59,6 @@
         }
         ctx.stroke();
 
-        // Update and draw nodes
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           if (!reducedMotion) {
@@ -118,18 +116,110 @@
     }
   }
 
-  // 2. Scroll progress bar
-  const scrollBar = document.getElementById("scroll-bar");
-  const updateScroll = () => {
-    if (!scrollBar) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    scrollBar.style.transform = `scaleX(${ratio})`;
-  };
-  window.addEventListener("scroll", updateScroll, { passive: true });
-  updateScroll();
+  // 2. Smooth eased scroll for anchor links and Back-to-Top button
+  let scrollAnimId = 0;
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  // 3. Scroll reveal choreography
+  const smoothScrollTo = (targetY, onDone) => {
+    if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+    if (reducedMotion) {
+      window.scrollTo(0, targetY);
+      if (onDone) onDone();
+      return;
+    }
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 4) {
+      if (onDone) onDone();
+      return;
+    }
+
+    const duration = Math.min(900, Math.max(480, Math.abs(distance) * 0.55));
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        scrollAnimId = requestAnimationFrame(step);
+      } else {
+        scrollAnimId = 0;
+        if (onDone) onDone();
+      }
+    };
+    scrollAnimId = requestAnimationFrame(step);
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("href");
+      if (!id || id.length < 2) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+
+      e.preventDefault();
+      const topOffset = id === "#top" ? 0 : 68;
+      const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - topOffset);
+      smoothScrollTo(y, () => {
+        if (target.classList.contains("section")) {
+          target.classList.remove("is-targeted");
+          void target.offsetWidth;
+          target.classList.add("is-targeted");
+        }
+      });
+    });
+  });
+
+  // 3. Scroll progress bar, Back-to-Top visibility, and active nav spy
+  const scrollBar = document.getElementById("scroll-bar");
+  const backTopBtn = document.getElementById("back-top");
+  const heroWaves = document.querySelector(".hero__waves");
+  const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+  const trackedSections = Array.from(navLinks)
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (scrollBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      scrollBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (backTopBtn) {
+      backTopBtn.classList.toggle("is-visible", y > 320);
+    }
+
+    if (heroWaves && !reducedMotion && y < 700) {
+      heroWaves.style.transform = `translateY(${(y * 0.14).toFixed(1)}px)`;
+    }
+
+    document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        el.classList.add("is-in");
+      }
+    });
+
+    let activeId = "";
+    trackedSections.forEach((sec) => {
+      const top = sec.getBoundingClientRect().top;
+      if (top <= 160) activeId = `#${sec.id}`;
+    });
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-current", a.getAttribute("href") === activeId);
+    });
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 4. Scroll reveal choreography
   const reveals = document.querySelectorAll(".reveal");
   if (reducedMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("is-in"));
@@ -148,7 +238,7 @@
     reveals.forEach((el) => observer.observe(el));
   }
 
-  // 4. Hero specialty rotator
+  // 5. Hero specialty rotator
   const rotatorEl = document.getElementById("role-rotator");
   const specialties = [
     "developer utilities",
@@ -168,7 +258,7 @@
     }, 3200);
   }
 
-  // 5. Interactive Hero Console tabs
+  // 6. Interactive Hero Console tabs
   const consoleData = {
     scope: [
       { cmd: "$ focus --scope", out: "> tools, web interfaces, automation, systems" },
@@ -214,7 +304,7 @@
     });
   });
 
-  // 6. Architecture pipeline switcher
+  // 7. Architecture pipeline switcher
   const flowData = {
     ui: {
       inName: "interface.scope",
@@ -266,7 +356,7 @@
     });
   });
 
-  // 7. Portfolio filter
+  // 8. Portfolio filter
   const filterBtns = document.querySelectorAll("[data-filter]");
   const projectCards = document.querySelectorAll(".project-card");
   filterBtns.forEach((btn) => {
@@ -286,7 +376,7 @@
     });
   });
 
-  // 8. Copy command action
+  // 9. Copy command button (keeps git clone clean)
   const copyBtn = document.getElementById("copy-cmd");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
@@ -302,4 +392,29 @@
       }
     });
   }
+
+  // 10. Copy attribution footer when visitors copy text from the page
+  document.addEventListener("copy", (e) => {
+    const target = e.target;
+    if (target instanceof Element && target.closest(".cmd-bar")) return;
+
+    const selection = window.getSelection();
+    const selectedText = selection ? selection.toString().trim() : "";
+    if (!selectedText || !e.clipboardData) return;
+
+    const siteUrl = "https://yozdarkside.github.io/";
+    const attributionText = `\n\nSource: Alwi Mubrom (@YozDarkSide) - ${siteUrl}`;
+    const escaped = selectedText
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\n/g, "<br>");
+
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", `${selectedText}${attributionText}`);
+    e.clipboardData.setData(
+      "text/html",
+      `<p>${escaped}</p><p>Source: <a href="${siteUrl}">Alwi Mubrom (@YozDarkSide)</a> (${siteUrl})</p>`
+    );
+  });
 })();

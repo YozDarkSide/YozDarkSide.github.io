@@ -187,8 +187,9 @@ a:hover {
   transition: color var(--dur-micro) var(--ease-out);
 }
 
-.nav a:hover {
-  color: var(--color-ink);
+.nav a:hover,
+.nav a.is-current {
+  color: var(--color-accent);
 }
 
 .page-content {
@@ -490,6 +491,24 @@ a:hover {
   border-bottom: var(--rule-hair) solid var(--color-rule);
   background: var(--color-bg-band);
   color: var(--color-ink);
+  scroll-margin-top: 72px;
+  transition: border-color var(--dur-panel) var(--ease-out);
+}
+
+.section.is-targeted {
+  animation: targetPulse 950ms var(--ease-out);
+}
+
+@keyframes targetPulse {
+  0% {
+    border-bottom-color: var(--color-accent);
+  }
+  45% {
+    border-bottom-color: var(--color-accent-2);
+  }
+  100% {
+    border-bottom-color: var(--color-rule);
+  }
 }
 
 .section--elevated {
@@ -806,7 +825,7 @@ a:hover {
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(22px) scale(0.985);
   transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
 }
 
@@ -817,7 +836,52 @@ a:hover {
 
 .js .reveal.is-in {
   opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 35;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-solid);
+  border: var(--rule-hair) solid var(--color-accent-border);
+  color: var(--color-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.js .back-top {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.js .back-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
   transform: translateY(0);
+}
+
+.back-top:hover {
+  background: var(--color-accent-wash);
+  transform: translateY(-2px);
+}
+
+.back-top:active {
+  transform: translateY(1px);
+}
+
+.back-top svg {
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 980px) {
@@ -852,7 +916,8 @@ a:hover {
 
   .cursor,
   .ticker__track,
-  .pipe-bridge__pulse {
+  .pipe-bridge__pulse,
+  .section.is-targeted {
     animation: none;
   }
 
@@ -864,6 +929,8 @@ a:hover {
   .rotator,
   .pipeline,
   .scroll-meter__bar,
+  .back-top,
+  .js .back-top,
   .js .reveal {
     transition: none;
     transform: none;
