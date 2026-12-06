@@ -1,0 +1,156 @@
+name: Sync GitHub Repositories & Pinned
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch pinned items and public repositories
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const owner = "YozDarkSide";
+            const outFile = path.join("data", "github-repos.json");
+
+            let previousPinned = ["antislopskill", "StreamKeyTiktokScrapper"];
+            try {
+              const prev = JSON.parse(fs.readFileSync(outFile, "utf8"));
+              if (Array.isArray(prev.pinned)) {
+                previousPinned = prev.pinned;
+              }
+            } catch {}
+
+            let pinned = previousPinned;
+            let repos = [];
+
+            const query = `
+              query($login: String!) {
+                user(login: $login) {
+                  pinnedItems(first: 6, types: REPOSITORY) {
+                    nodes {
+                      ... on Repository {
+                        name
+                      }
+                    }
+                  }
+                  repositories(first: 100, privacy: PUBLIC, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
+                    nodes {
+                      name
+                      description
+                      url
+                      homepageUrl
+                      stargazerCount
+                      forkCount
+                      isArchived
+                      pushedAt
+                      primaryLanguage { name }
+                      repositoryTopics(first: 10) {
+                        nodes {
+                          topic { name }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            try {
+              const res = await github.graphql(query, { login: owner });
+              const user = res && res.user;
+              if (user && user.pinnedItems && Array.isArray(user.pinnedItems.nodes)) {
+                pinned = user.pinnedItems.nodes.map((n) => n && n.name).filter(Boolean);
+              }
+              if (user && user.repositories && Array.isArray(user.repositories.nodes)) {
+                repos = user.repositories.nodes
+                  .filter((r) => r && !r.isArchived)
+                  .map((r) => ({
+                    name: r.name,
+                    description: r.description || "",
+                    url: r.url,
+                    homepageUrl: r.homepageUrl || "",
+                    language: (r.primaryLanguage && r.primaryLanguage.name) || "",
+                    stars: r.stargazerCount || 0,
+                    forks: r.forkCount || 0,
+                    pushedAt: r.pushedAt || "",
+                    topics: (r.repositoryTopics && r.repositoryTopics.nodes
+                      ? r.repositoryTopics.nodes.map((t) => t.topic && t.topic.name).filter(Boolean)
+                      : []),
+                  }));
+              }
+            } catch (err) {
+              core.warning(`GraphQL sync fallback to REST API: ${err.message}`);
+              const { data } = await github.rest.repos.listForUser({
+                username: owner,
+                type: "owner",
+                sort: "pushed",
+                per_page: 100,
+              });
+              repos = data
+                .filter((r) => !r.archived && !r.fork)
+                .map((r) => ({
+                  name: r.name,
+                  description: r.description || "",
+                  url: r.html_url,
+                  homepageUrl: r.homepage || "",
+                  language: r.language || "",
+                  stars: r.stargazers_count || 0,
+                  forks: r.forks_count || 0,
+                  pushedAt: r.pushed_at || "",
+                  topics: Array.isArray(r.topics) ? r.topics : [],
+                }));
+            }
+
+            if (repos.length === 0) {
+              core.setFailed("No public repositories returned; aborting update.");
+              return;
+            }
+
+            fs.mkdirSync("data", { recursive: true });
+            const nextPayload = {
+              username: owner,
+              syncedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+              pinned,
+              repos,
+            };
+
+            let prevData = null;
+            try {
+              prevData = JSON.parse(fs.readFileSync(outFile, "utf8"));
+            } catch {}
+
+            const unchanged =
+              prevData &&
+              JSON.stringify(prevData.pinned) === JSON.stringify(nextPayload.pinned) &&
+              JSON.stringify(prevData.repos) === JSON.stringify(nextPayload.repos);
+
+            if (unchanged) {
+              core.info("Repositories and pinned list are unchanged.");
+              return;
+            }
+
+            fs.writeFileSync(outFile, JSON.stringify(nextPayload, null, 2) + "\n", "utf8");
+
+      - name: Commit updated repository index
+        run: |
+          if git diff --quiet data/github-repos.json && [ -z "$(git ls-files --others --exclude-standard data/github-repos.json)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-repos.json
+          git commit -m "Sync public and pinned GitHub repositories"
+          git push
