@@ -34,7 +34,6 @@
   --dur-micro: 150ms;
   --dur-panel: 260ms;
   --dur-reveal: 680ms;
-  --dur-ticker: 26s;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --measure-max: 1160px;
 }
@@ -450,46 +449,6 @@ a:hover {
   }
 }
 
-.ticker {
-  overflow: hidden;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-  background: var(--color-bg-elevated);
-  padding: 16px 0;
-}
-
-.ticker__track {
-  display: flex;
-  width: max-content;
-  animation: tickerScroll var(--dur-ticker) linear infinite;
-}
-
-.ticker:hover .ticker__track {
-  animation-play-state: paused;
-}
-
-.ticker__group {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding-right: 32px;
-}
-
-.ticker__item {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-@keyframes tickerScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 .section {
   padding: 80px 0;
   border-bottom: var(--rule-hair) solid var(--color-rule);
@@ -883,12 +842,14 @@ a:hover {
 
 .js .back-top {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(14px);
 }
 
 .js .back-top.is-visible {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -938,7 +899,6 @@ a:hover {
   }
 
   .cursor,
-  .ticker__track,
   .pipe-bridge__pulse,
   .section.is-targeted,
   .section.is-targeted .section__head h2 {
@@ -954,10 +914,12 @@ a:hover {
   .pipeline,
   .scroll-meter__bar,
   .back-top,
-  .js .back-top,
   .js .reveal {
     transition: none;
     transform: none;
+  }
+
+  .js .reveal {
     opacity: 1;
   }
 }

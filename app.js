@@ -133,12 +133,6 @@
 
   const smoothScrollTo = (targetY, onDone) => {
     cancelSmoothScroll();
-    if (reducedMotion) {
-      window.scrollTo({ top: targetY, behavior: "instant" });
-      if (onDone) onDone();
-      return;
-    }
-
     const startY = window.scrollY;
     const distance = targetY - startY;
     if (Math.abs(distance) < 4) {
@@ -146,7 +140,7 @@
       return;
     }
 
-    const duration = Math.min(1100, Math.max(680, Math.abs(distance) * 0.65));
+    const duration = Math.min(1400, Math.max(850, Math.abs(distance) * 0.78));
     const startTime = performance.now();
 
     const step = (now) => {
