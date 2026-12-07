@@ -1,11 +1,22 @@
 {
   "username": "YozDarkSide",
-  "syncedAt": "2026-12-06T21:39:10Z",
+  "syncedAt": "2026-12-07T03:05:40Z",
   "pinned": [
     "antislopskill",
     "StreamKeyTiktokScrapper"
   ],
   "repos": [
+    {
+      "name": "YozDarkSide.github.io",
+      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
+      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
+      "homepageUrl": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-06T21:39:11Z",
+      "topics": []
+    },
     {
       "name": "antislopskill",
       "description": "Anti-slop skill for AI agents: original UI design, live human text, and verified minimal code.",
@@ -33,17 +44,6 @@
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-12-06T14:07:25Z",
-      "topics": []
-    },
-    {
-      "name": "YozDarkSide.github.io",
-      "description": "Personal software portfolio and repository index for Alwi Mubrom (YozDarkSide)",
-      "url": "https://github.com/YozDarkSide/YozDarkSide.github.io",
-      "homepageUrl": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-06T13:44:54Z",
       "topics": []
     },
     {
